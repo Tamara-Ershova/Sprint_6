@@ -1,13 +1,9 @@
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.common.keys import Keys
+from pages.base_page import BasePage
 
 
-class OrderPage:
+class OrderPage(BasePage):
 
-    #1Локаторы:
     NAME_INPUT = (By.XPATH, "//input[@placeholder = '* Имя']")
     SURNAME_INPUT = (By.XPATH, "//input[@placeholder = '* Фамилия']")
     ADRESS_INPUT = (By.XPATH, "//input[@placeholder = '* Адрес: куда привезти заказ']")
@@ -25,33 +21,29 @@ class OrderPage:
 
     DZEN_URL = "https://dzen.ru/"
 
-    def __init__(self,driver):
-        self.driver = driver
 
     def order_name(self, name):
-        WebDriverWait(self.driver, 10).until(expected_conditions.visibility_of_element_located(self.NAME_INPUT)).send_keys(name)    
+        self.fill_input(self.NAME_INPUT, name)  
 
     def order_surname(self, surname):
-        self.driver.find_element(*self.SURNAME_INPUT).send_keys(surname)
+        self.fill_input(self.SURNAME_INPUT, surname)  
 
     def order_adress(self, adress):
-        self.driver.find_element(*self.ADRESS_INPUT).send_keys(adress)
+        self.fill_input(self.ADRESS_INPUT, adress)  
 
-    #метод выбора метро
     def select_subway_station(self, metro):   
-        input_field = WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.SUBWAY_DROPDOWN))
-        input_field.click()
-        input_field.send_keys(metro)
+        self.click_element(self.SUBWAY_DROPDOWN)
+        self.fill_input(self.SUBWAY_DROPDOWN, metro)
 
         station_locator = (By.XPATH, f"//div[@class='select-search__select']//button[.//div[text() = '{metro}']]")
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(station_locator)).click()
+        self.click_element(station_locator)
         
 
     def order_phone(self, phone):
-            self.driver.find_element(*self.PHONE_INPUT).send_keys(phone)  
+        self.fill_input(self.PHONE_INPUT, phone)    
 
     def click_next_button(self):
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.NEXT_BUTTON)).click()
+        self.click_element(self.NEXT_BUTTON)
 
     
     def fill_first_step(self, data):
@@ -63,26 +55,22 @@ class OrderPage:
         self.click_next_button()
 
     def order_date(self, date):
-        date_input = WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.DATE_INPUT))
-        date_input.send_keys(date)
-        date_input.send_keys(Keys.ENTER)
+        self.fill_input_and_submit(self.DATE_INPUT,date)
 
-    #метод  выбора срока аренды
     def select_rent_period(self,period):
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.RENT_PERIOD_DROPDOWN)).click()
+        self.click_element(self.RENT_PERIOD_DROPDOWN)
         option_locator = (By.XPATH, f"//div[@class='Dropdown-option' and text() = '{period}']")
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(option_locator)).click()        
+        self.click_element(option_locator)       
 
-    #метод выбора цвета
     def select_color(self,color):
         locator = (By.ID,color)
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(locator)).click()
+        self.click_element(locator)
 
     def order_comment(self, comment):
-        self.driver.find_element(*self.COMMENT_INPUT).send_keys(comment)  
+        self.fill_input(self.COMMENT_INPUT, comment)   
 
     def click_order_button_submit(self):
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.ORDER_BUTTON_SUBMIT)).click()
+        self.click_element(self.ORDER_BUTTON_SUBMIT)
 
     def fill_second_step (self, data):
         self.order_date(data["date"])
@@ -92,18 +80,16 @@ class OrderPage:
         self.click_order_button_submit()        
 
     def click_yes_button(self):
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.YES_BUTTON)).click()  
+        self.click_element(self.YES_BUTTON)
 
-    #отображение модального окна об успешном заказе
     def is_order_success_modal_displayed(self):
-        element = WebDriverWait(self.driver, 10).until(expected_conditions.visibility_of_element_located(self.ORDER_SUCCESS_HEADER))
-        return element.is_displayed()
+        return self.is_element_displayed(self.ORDER_SUCCESS_HEADER)
 
     def click_yandex_logo(self):
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.YANDEX_LOGO)).click()  
+        self.click_element(self.YANDEX_LOGO)
 
     def click_scooter_logo(self):
-        WebDriverWait(self.driver,10).until(expected_conditions.element_to_be_clickable(self.SCOOTER_LOGO)).click()  
+        self.click_element(self.SCOOTER_LOGO)
         
     
 

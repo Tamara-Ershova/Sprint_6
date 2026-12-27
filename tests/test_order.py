@@ -8,7 +8,6 @@ class TestOrder:
     @pytest.mark.parametrize('order_button_locator, user_data', [
         (MainPage.ORDER_BUTTON_HEADER, ORDER_DATA_1),
         (MainPage.ORDER_BUTTON_BOTTOM, ORDER_DATA_2),
-
     ])
 
     def test_order_check(self, driver, order_button_locator, user_data):
